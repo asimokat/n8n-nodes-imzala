@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-imzala",
+  "version": "1.0.0",
+  "description": "Official imzala.net n8n node: 11.7M Turkish court decisions, Official Gazette, TURKPATENT trademark bulletin watch, GIB tax rulings, citation audit, and UETS statutory deadline calculator.",
+  "keywords": [
+    "n8n-community-node-package",
+    "imzala",
+    "turkish-law",
+    "legaltech",
+    "turkpatent",
+    "resmi-gazete",
+    "gib",
+    "uets",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://imzala.net/yapay-zeka",
+  "author": {
+    "name": "imzala.net (Kutahya Arabuluculuk Merkezi A.S.)",
+    "email": "imza@imzala.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimokat/n8n-nodes-imzala.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ImzalaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Imzala/Imzala.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.80.0",
+    "typescript": "^5.7.2"
+  }
+}
