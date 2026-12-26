@@ -1,0 +1,34 @@
+{
+	"node": "n8n-nodes-imzala.imzala",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Productivity"],
+	"alias": [
+		"legal",
+		"law",
+		"lawyer",
+		"Turkey",
+		"Turkish law",
+		"case law",
+		"court decision",
+		"Yargıtay",
+		"Danıştay",
+		"içtihat",
+		"mevzuat",
+		"legislation",
+		"Official Gazette",
+		"Resmî Gazete",
+		"trademark",
+		"TÜRKPATENT",
+		"tax ruling",
+		"özelge",
+		"citation",
+		"deadline"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/asimokat/n8n-nodes-imzala#credentials" }
+		],
+		"primaryDocumentation": [{ "url": "https://github.com/asimokat/n8n-nodes-imzala#operations" }]
+	}
+}
