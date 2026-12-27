@@ -34,6 +34,8 @@ jobs:
           npm run lint
           npm run build
       - name: Publish to npm when Trusted Publisher package exists
+        env:
+          RELEASE_MODE: '1'
         run: |
           PKG=$(node -p "require('./package.json').name")
           if npm view "$PKG" version >/dev/null 2>&1; then
