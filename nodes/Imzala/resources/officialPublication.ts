@@ -25,6 +25,19 @@ export const officialPublicationDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Scan Patent and Trademark Bulletins',
+				value: 'scanBulletins',
+				action: 'Scan patent and trademark bulletins',
+				description:
+					'Compare a trademark portfolio, owner or attorney against TÜRKPATENT bulletins for similarity and opposition deadlines',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/bulten-tarama',
+					},
+				},
+			},
+			{
 				name: 'Search Official Gazette',
 				value: 'searchGazette',
 				action: 'Search the official gazette',
@@ -190,6 +203,187 @@ export const officialPublicationDescription: INodeProperties[] = [
 						type: 'body',
 						property: 'yil',
 						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Portfolio Trademarks',
+		name: 'trademarks',
+		type: 'string',
+		typeOptions: {
+			rows: 4,
+		},
+		default: '',
+		placeholder: 'e.g. ASLAN | 29, 30; MAVİ ELMA | 09, 42',
+		description:
+			'Trademarks to compare, one per line or separated by semicolons as "Mark | Nice Classes | Owner | Registration Date", or a JSON array. Can stay empty when an owner or a representative is given.',
+		routing: {
+			send: {
+				type: 'body',
+				property: 'markalar',
+				value: '={{ $value || undefined }}',
+			},
+		},
+		displayOptions: {
+			show: {
+				resource: ['officialPublication'],
+				operation: ['scanBulletins'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['officialPublication'],
+				operation: ['scanBulletins'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Bulletin Number',
+				name: 'bulletinNumber',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 507 or acik',
+				description:
+					'Number of the bulletin issue (such as 507 or 506,507) or acik for all issues still open to opposition. Leave empty for the latest issue.',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'bultenNo',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Bulletin Type',
+				name: 'bulletinType',
+				type: 'options',
+				options: [
+					{
+						name: 'Designs',
+						value: 'tasarim',
+					},
+					{
+						name: 'Geographical Indications',
+						value: 'cografi-isaret',
+					},
+					{
+						name: 'Service by Publication',
+						value: 'ilanen-tebligat',
+					},
+					{
+						name: 'Trademarks',
+						value: 'marka',
+					},
+				],
+				default: 'marka',
+				description: 'Which bulletin category to scan',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'tur',
+					},
+				},
+			},
+			{
+				displayName: 'Max Matches Per Trademark',
+				name: 'maxPerTrademark',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 50,
+				},
+				default: 10,
+				description: 'Number of matches to return for each portfolio trademark, at most 50',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'markaBasinaLimit',
+					},
+				},
+			},
+			{
+				displayName: 'Max Results',
+				name: 'maxResults',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 250,
+				},
+				default: 50,
+				description: 'Number of results to return, at most 250',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'limit',
+					},
+				},
+			},
+			{
+				displayName: 'Minimum Similarity Score',
+				name: 'minScore',
+				type: 'number',
+				typeOptions: {
+					minValue: 35,
+					maxValue: 95,
+				},
+				default: 58,
+				description: 'Lowest similarity score to include, between 35 and 95',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'esikPuan',
+					},
+				},
+			},
+			{
+				displayName: 'Owner',
+				name: 'owner',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. Acme',
+				description: 'Pull earlier trademarks from the register by owner name or owner number',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'sahip',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Representative',
+				name: 'representative',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. Yılmaz',
+				description: 'Pull earlier trademarks from the register by attorney name',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'vekil',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Skip Own Applications',
+				name: 'skipOwnApplications',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to exclude bulletin applications filed by the same owner',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'kendiBasvurusunuAtla',
 					},
 				},
 			},
@@ -370,6 +564,187 @@ export const officialPublicationDescription: INodeProperties[] = [
 						type: 'body',
 						property: 'yil',
 						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Portfolio Trademarks',
+		name: 'trademarks',
+		type: 'string',
+		typeOptions: {
+			rows: 4,
+		},
+		default: '',
+		placeholder: 'e.g. ASLAN | 29, 30; MAVİ ELMA | 09, 42',
+		description:
+			'Trademarks to compare, one per line or separated by semicolons as "Mark | Nice Classes | Owner | Registration Date", or a JSON array. Can stay empty when an owner or a representative is given.',
+		routing: {
+			send: {
+				type: 'body',
+				property: 'markalar',
+				value: '={{ $value || undefined }}',
+			},
+		},
+		displayOptions: {
+			show: {
+				resource: ['officialPublication'],
+				operation: ['scanBulletins'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['officialPublication'],
+				operation: ['scanBulletins'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Bulletin Number',
+				name: 'bulletinNumber',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 507 or acik',
+				description:
+					'Number of the bulletin issue (such as 507 or 506,507) or acik for all issues still open to opposition. Leave empty for the latest issue.',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'bultenNo',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Bulletin Type',
+				name: 'bulletinType',
+				type: 'options',
+				options: [
+					{
+						name: 'Designs',
+						value: 'tasarim',
+					},
+					{
+						name: 'Geographical Indications',
+						value: 'cografi-isaret',
+					},
+					{
+						name: 'Service by Publication',
+						value: 'ilanen-tebligat',
+					},
+					{
+						name: 'Trademarks',
+						value: 'marka',
+					},
+				],
+				default: 'marka',
+				description: 'Which bulletin category to scan',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'tur',
+					},
+				},
+			},
+			{
+				displayName: 'Max Matches Per Trademark',
+				name: 'maxPerTrademark',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 50,
+				},
+				default: 10,
+				description: 'Number of matches to return for each portfolio trademark, at most 50',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'markaBasinaLimit',
+					},
+				},
+			},
+			{
+				displayName: 'Max Results',
+				name: 'maxResults',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 250,
+				},
+				default: 50,
+				description: 'Number of results to return, at most 250',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'limit',
+					},
+				},
+			},
+			{
+				displayName: 'Minimum Similarity Score',
+				name: 'minScore',
+				type: 'number',
+				typeOptions: {
+					minValue: 35,
+					maxValue: 95,
+				},
+				default: 58,
+				description: 'Lowest similarity score to include, between 35 and 95',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'esikPuan',
+					},
+				},
+			},
+			{
+				displayName: 'Owner',
+				name: 'owner',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. Acme',
+				description: 'Pull earlier trademarks from the register by owner name or owner number',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'sahip',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Representative',
+				name: 'representative',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. Yılmaz',
+				description: 'Pull earlier trademarks from the register by attorney name',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'vekil',
+						value: '={{ $value || undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Skip Own Applications',
+				name: 'skipOwnApplications',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to exclude bulletin applications filed by the same owner',
+				routing: {
+					send: {
+						type: 'body',
+						property: 'kendiBasvurusunuAtla',
 					},
 				},
 			},

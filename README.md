@@ -46,6 +46,7 @@ In n8n open **Settings > Community Nodes > Install** and enter `n8n-nodes-imzala
 |                         | Get Article Statistics                | See which courts apply an article and how those cases end                                                                       |
 | Official Data           | Get                                   | Retrieve interest rates, price indexes, exchange rates, the tax calendar, VAT rates and official tables with their legal basis  |
 | Official Publication    | Search Official Gazette               | Search every issue of the Turkish Official Gazette (Resmî Gazete) since June 2000                                               |
+|                         | Scan Patent and Trademark Bulletins   | Compare a trademark portfolio, owner or attorney against TÜRKPATENT bulletins for similarity and opposition deadlines           |
 |                         | Search Patent and Trademark Bulletins | Search the TÜRKPATENT bulletins and see the last day to oppose each publication                                                 |
 |                         | Get Legal Agenda                      | List pending bills, newly enacted amendments and legal news                                                                     |
 | Research Report         | Start                                 | Start a multi-step research on a legal question. The report is ready in about 4 minutes and uses 10 quota units.                |
@@ -55,7 +56,7 @@ Search terms are in Turkish, because the archive is. Every field description say
 
 ## Example workflows
 
-**Trademark watch.** Schedule Trigger (daily) > imzala.net (_Official Publication: Search Patent and Trademark Bulletins_, query = your brand, bulletin type = Trademarks) > Send Email. Each record shows the last day to file an opposition.
+**Trademark watch.** Schedule Trigger (daily) > imzala.net (_Official Publication: Scan Patent and Trademark Bulletins_, portfolio trademarks = your brand list or owner name) > Send Email. Compares your marks across six similarity criteria and shows the last day to file an opposition.
 
 **Official Gazette digest.** Schedule Trigger (daily) > imzala.net (_Official Publication: Search Official Gazette_, query = `vergi`, from date = `{{ $today }}`) > Slack.
 

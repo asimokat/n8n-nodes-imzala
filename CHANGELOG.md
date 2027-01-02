@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Added _Official Publication: Scan Patent and Trademark Bulletins_ (`/v1/bulten-tarama`), bringing the node to 27 operations in 11 resources: compare a trademark portfolio, owner or representative against TÜRKPATENT bulletins across six similarity criteria, with statutory opposition deadlines, five-year non-use defense checks and Court of Cassation 11th Civil Chamber precedents.
+
 ## 1.1.0
 
 First release on npm.
